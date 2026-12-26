@@ -99,7 +99,7 @@ class TestStatSkill(_OpenMCSkill):
 
 
 class TestDiffSkill(_OpenMCSkill):
-    skill_dir = "diff"
+    skill_dir = "openmc-diff"
 
 
 class TestCheckSkill(_OpenMCSkill):
@@ -107,4 +107,4 @@ class TestCheckSkill(_OpenMCSkill):
 
 
 class TestReviewSkill(_OpenMCSkill):
-    skill_dir = "review"
+    skill_dir = "openmc-review"

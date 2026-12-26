@@ -238,7 +238,7 @@ description = "An OpenMC input directory must already exist."
 fix = "Pass input_dir pointing at a directory that contains materials.xml, geometry.xml, and settings.xml."
 
 [[extension.provides.next_steps]]
-target = "openmc.review"
+target = "openmc.openmc-review"
 when = "ok"
 why = "Build a dry-run plan from the summary. The plan does not start OpenMC."
 
@@ -275,9 +275,9 @@ k_eff = "k_eff"
 
 [[extension.provides]]
 kind = "skill"
-name = "openmc.diff"
+name = "openmc.openmc-diff"
 entry = "axiom_ext_openmc.skills.impl:diff"
-path = "axiom_ext_openmc/skills/diff"
+path = "axiom_ext_openmc/skills/openmc-diff"
 description = "Compare two OpenMC statepoints. delta is the left reported value minus the right. The tolerance is the root-sum-square of the two reported standard deviations, not a published reference."
 risk = "read"
 side_effects = false
@@ -311,9 +311,9 @@ recipes = []
 
 [[extension.provides]]
 kind = "skill"
-name = "openmc.review"
+name = "openmc.openmc-review"
 entry = "axiom_ext_openmc.skills.impl:review"
-path = "axiom_ext_openmc/skills/review"
+path = "axiom_ext_openmc/skills/openmc-review"
 description = "Dry-run plan for an OpenMC directory: validation, model summary, cross-section check, and the runner connect would select. executed is false. OpenMC is not started."
 risk = "read"
 side_effects = false

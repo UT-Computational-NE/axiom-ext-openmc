@@ -9,11 +9,12 @@ and this extension adheres to [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
-- Library operations, shared by `axiom-openmc` and the skills `openmc.validate`, `openmc.show`, `openmc.stat`, `openmc.diff`, `openmc.check`, and `openmc.review`: validate materials, geometry, settings, and tallies; summarize a model; read a statepoint's k-eff and tally tables; compare two statepoints; check `OPENMC_CROSS_SECTIONS`; dry-run a directory without starting OpenMC.
+- Library operations, shared by `axiom-openmc` and the skills `openmc.validate`, `openmc.show`, `openmc.stat`, `openmc.openmc-diff`, `openmc.check`, and `openmc.openmc-review`: validate materials, geometry, settings, and tallies; summarize a model; read a statepoint's k-eff and tally tables; compare two statepoints; check `OPENMC_CROSS_SECTIONS`; dry-run a directory without starting OpenMC.
 - Optional `statepoint` extra (`h5py`). Without it, statepoint reading raises ImportError and names the extra. Tests use HDF5 fixtures, not a solver.
 
 ### Changed
 
+- The statepoint comparison and dry-run plan skills are named `openmc.openmc-diff` and `openmc.openmc-review`. `/diff` and `/review` belong to the platform, and its linter rejects them (AEOS170). The `axiom-openmc diff` and `axiom-openmc review` commands are unchanged.
 - Host-side `statepoint.*.h5` reading goes through `axiom_ext_openmc.statepoint`. The adapter calls that reader when `result.json` is absent. A non-HDF5 file is an error, not `NotImplementedError`.
 - README states what the extension is, and diagrams the package, the Axiom runtime, and AEOS.
 
