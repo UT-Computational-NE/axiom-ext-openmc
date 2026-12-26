@@ -1,5 +1,5 @@
 ---
-name: openmc.review
+name: openmc.openmc-review
 description: "Dry-run plan for an OpenMC directory. Does not start a solve."
 license: Apache-2.0
 ---

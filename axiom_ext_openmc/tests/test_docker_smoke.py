@@ -61,7 +61,20 @@ def docker_or_skip():
         )
 
 
-def test_real_pin_cell_via_dispatch(docker_or_skip, tmp_path):
+@pytest.fixture
+def node_identity(tmp_path, monkeypatch):
+    """A throwaway node keypair. dispatch signs with the node's own, and a fresh runner has none.
+
+    It lives in tmp_path, so a developer's real identity is never read or written.
+    """
+    from axiom.vega.federation.identity import generate_identity
+
+    state = tmp_path / "axi_state"
+    monkeypatch.setenv("AXI_STATE_DIR", str(state))
+    return generate_identity("docker-smoke", keys_dir=state / "identity")
+
+
+def test_real_pin_cell_via_dispatch(docker_or_skip, node_identity, tmp_path):
     """End-to-end real run: spec.json → docker openmc → result.json → signed receipt."""
     from axiom.compute import dispatch, DispatchSpec, verify_signature
 

@@ -29,13 +29,13 @@ The manifest `name` is `axiom_ext_openmc` (schema pattern `^[a-z][a-z0-9_]*$`, a
 | skill | `openmc.validate` | `library.validate_model` |
 | skill | `openmc.show` | `library.summarize_model` |
 | skill | `openmc.stat` | `library.read_statepoint` |
-| skill | `openmc.diff` | `library.compare_statepoints` |
+| skill | `openmc.openmc-diff` | `library.compare_statepoints` |
 | skill | `openmc.check` | `library.check_cross_sections` |
-| skill | `openmc.review` | `library.plan_run` |
+| skill | `openmc.openmc-review` | `library.plan_run` |
 | cmd | noun `openmc` | `axiom-openmc` verbs `validate`, `show`, `stat`, `diff`, `check`, `review`, same functions |
 | recipe | `grade-a-run` | check, list, run, grade |
 
-`openmc.validate`, `openmc.show`, `openmc.stat`, `openmc.diff`, `openmc.check`, and `openmc.review` declare `surfaces = ["cli", "mcp", "skill_md"]`. MCP tool names are the projector's derivation of those skill names. The `axiom.commands` entry point is `build_parser` for noun `openmc`.
+`openmc.validate`, `openmc.show`, `openmc.stat`, `openmc.openmc-diff`, `openmc.check`, and `openmc.openmc-review` declare `surfaces = ["cli", "mcp", "skill_md"]`. MCP tool names are the projector's derivation of those skill names. The `axiom.commands` entry point is `build_parser` for noun `openmc`.
 
 Statepoint k-eff is the `k_combined` pair. `k_generation` is returned as stored and is not reduced into another k-eff. Tally mean is `sum / n_realizations`. The sample standard deviation uses OpenMC's sum and sum-of-squares formula. A single realization with a non-zero mean has a null standard deviation. Comparing two statepoints subtracts those reported values. `within_reported_uncertainty` is that magnitude check. It is not `grade`, and it is not agreement with a published reference.
 
