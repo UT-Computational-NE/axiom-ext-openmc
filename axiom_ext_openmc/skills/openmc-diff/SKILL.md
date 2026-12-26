@@ -1,5 +1,5 @@
 ---
-name: openmc.diff
+name: openmc.openmc-diff
 description: "Compare two OpenMC statepoints. The tolerance is the root-sum-square of the reported standard deviations."
 license: Apache-2.0
 ---

@@ -258,7 +258,7 @@ DECLARATIONS: list[dict[str, Any]] = [
         "produces": [],
         "next_steps": [
             {
-                "target": "openmc.review",
+                "target": "openmc.openmc-review",
                 "when": "ok",
                 "why": "Build a dry-run plan from the summary. The plan does not start OpenMC.",
             }
@@ -306,7 +306,7 @@ DECLARATIONS: list[dict[str, Any]] = [
         "surfaces": ["cli", "mcp", "skill_md"],
     },
     {
-        "name": "openmc.diff",
+        "name": "openmc.openmc-diff",
         "fn": impl.diff,
         "description": (
             "Compare two OpenMC statepoints. delta is the left reported value "
@@ -350,7 +350,7 @@ DECLARATIONS: list[dict[str, Any]] = [
         "surfaces": ["cli", "mcp", "skill_md"],
     },
     {
-        "name": "openmc.review",
+        "name": "openmc.openmc-review",
         "fn": impl.review,
         "description": (
             "Dry-run plan for an OpenMC directory: validation, model summary, "
